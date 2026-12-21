@@ -2,12 +2,9 @@ FROM dunglas/frankenphp:1-php8.4-bookworm
 
 RUN install-php-extensions pdo_mysql intl zip
 
-FROM dunglas/frankenphp:1-php8.4-bookworm
-
-RUN install-php-extensions pdo_mysql intl zip
-
 RUN setcap -r /usr/local/bin/frankenphp
 
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 ENV COMPOSER_ALLOW_SUPERUSER=1
 
 WORKDIR /app
